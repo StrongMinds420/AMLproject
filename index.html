@@ -1,0 +1,3230 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>AML Record Keeping Management</title>
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="AdminLTE | Dashboard v2" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="AdminLTE is a Free Bootstrap 5 Admin Dashboard, 30 example pages using Vanilla JS. Fully accessible with WCAG 2.1 AA compliance."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 5, bootstrap, bootstrap 5 admin dashboard, bootstrap 5 dashboard, bootstrap 5 charts, bootstrap 5 calendar, bootstrap 5 datepicker, bootstrap 5 tables, bootstrap 5 datatable, vanilla js datatable, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel, WCAG compliant"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <!-- Skip links will be dynamically added by accessibility.js -->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="./css/adminlte.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
+      integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Third Party Plugin(FontAwesome)-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-p+c7PNFhHcN7pQZrrUQGY2luUO4X7bfjXK/iLxqV9U5X3QhX0hX3oRVG3G9E0bb4QGzcE5rN6cI/CvD8q5jQvg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!--end::Third Party Plugin(FontAwesome)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="./css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!-- apexcharts -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.css"
+      integrity="sha256-4MX+61mt9NVvvuPjUWdUdyfZfxSB1/Rf9WtqRHgG5S0="
+      crossorigin="anonymous"
+    />
+
+    <!-- DataTables CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.6/css/dataTables.bootstrap5.min.css"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs5@2.4.1/css/responsive.bootstrap5.min.css"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      .table-compact thead th,
+      .table-compact tbody td {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.875rem;
+      }
+      .risk-low { color: #198754; font-weight: 600; }
+      .risk-medium { color: #ffc107; font-weight: 600; }
+      .risk-high { color: #dc3545; font-weight: 600; }
+      .kyc-approved { background-color: #d4edda; }
+      .kyc-pending { background-color: #fff3cd; }
+      .kyc-rejected { background-color: #f8d7da; }
+      .compliance-note { font-size: 0.8rem; color: #666; }
+      .dataTables_wrapper .dataTables_length,
+      .dataTables_wrapper .dataTables_filter {
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand bg-body">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                <i class="bi bi-list"></i>
+              </a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="navbar-nav ms-auto">
+            <!--begin::Navbar Search-->
+            <li class="nav-item">
+              <a class="nav-link" data-widget="navbar-search" href="#" role="button">
+                <i class="bi bi-search"></i>
+              </a>
+            </li>
+            <!--end::Navbar Search-->
+
+            <!--begin::Fullscreen Toggle-->
+            <li class="nav-item">
+              <a class="nav-link" href="#" data-lte-toggle="fullscreen">
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
+                <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
+              </a>
+            </li>
+            <!--end::Fullscreen Toggle-->
+
+            <!--begin::Color Mode Toggle (#6010)-->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link"
+                href="#"
+                id="bd-theme"
+                aria-label="Toggle color scheme"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
+                <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
+                <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
+              </a>
+              <ul
+                class="dropdown-menu dropdown-menu-end"
+                aria-labelledby="bd-theme"
+                style="--bs-dropdown-min-width: 8rem"
+              >
+                <li>
+                  <button
+                    type="button"
+                    class="dropdown-item d-flex align-items-center"
+                    data-bs-theme-value="light"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-sun-fill me-2"></i>
+                    Light
+                    <i class="bi bi-check-lg ms-auto d-none"></i>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="dropdown-item d-flex align-items-center"
+                    data-bs-theme-value="dark"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-moon-fill me-2"></i>
+                    Dark
+                    <i class="bi bi-check-lg ms-auto d-none"></i>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="dropdown-item d-flex align-items-center active"
+                    data-bs-theme-value="auto"
+                    aria-pressed="true"
+                  >
+                    <i class="bi bi-circle-half me-2"></i>
+                    Auto
+                    <i class="bi bi-check-lg ms-auto d-none"></i>
+                  </button>
+                </li>
+              </ul>
+            </li>
+            <!--end::Color Mode Toggle-->
+
+            <!--begin::User Menu Dropdown-->
+            <li class="nav-item dropdown user-menu">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <img
+                  src="./assets/img/user2-160x160.jpg"
+                  class="user-image rounded-circle shadow"
+                  alt="User Image"
+                />
+                <span class="d-none d-md-inline">Admin Officer</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <!--begin::User Image-->
+                <li class="user-header text-bg-primary">
+                  <img
+                    src="./assets/img/user2-160x160.jpg"
+                    class="rounded-circle shadow"
+                    alt="User Image"
+                  />
+                  <p>
+                    ADMIN OFFICER - AML DEPARTMENT
+                    <small>Member since June 2026</small>
+                  </p>
+                </li>
+                <!--end::User Image-->            
+                <!--begin::Menu Footer-->
+                <li class="user-footer">
+                  <a href="#" class="btn btn-outline-secondary">Profile</a>
+                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                </li>
+                <!--end::Menu Footer-->
+              </ul>
+            </li>
+            <!--end::User Menu Dropdown-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+      <!--begin::Sidebar-->
+      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <!--begin::Brand Link-->
+          <a href="./index2.html" class="brand-link">
+            <!--begin::Brand Image-->
+         
+            <!--end::Brand Image-->
+            <!--begin::Brand Text-->
+            <span class="brand-text fw-light">AML HUB</span>
+            <!--end::Brand Text-->
+          </a>
+          <!--end::Brand Link-->
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav class="mt-2">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              role="navigation"
+              aria-label="Main navigation"
+              data-accordion="false"
+              id="navigation"
+            >
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-speedometer"></i>
+                  <p>
+                    Dashboard
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/clients" class="nav-link">
+                  <i class="nav-icon bi bi-palette"></i>
+                  <p>Clients</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/kyc" class="nav-link">
+                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <p>KYC</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/transactions" class="nav-link">
+                  <i class="nav-icon bi bi-clipboard-fill"></i>
+                  <p>Transactions</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/sar-reports" class="nav-link">
+                  <i class="nav-icon bi bi-tree-fill"></i>
+                  <p>SAR Reports</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/records" class="nav-link">
+                  <i class="nav-icon bi bi-envelope"></i>
+                  <p>Records</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/users" class="nav-link">
+                  <i class="nav-icon bi bi-people-fill"></i>
+                  <p>Users</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/audit-logs" class="nav-link">
+                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <p>Audit Logs</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/settings" class="nav-link">
+                  <i class="nav-icon bi bi-circle"></i>
+                  <p>Settings</p>
+                </a>
+              </li>
+            </ul>
+            <!--end::Sidebar Menu-->
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+      </aside>
+      <!--end::Sidebar-->
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 id="page-title" class="mb-0">Dashboard</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="#">Home</a></li>
+                  <li id="page-breadcrumb" class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <div class="container-fluid">
+            <section id="dashboard-page" class="page-section">
+              <div class="row g-3 mb-4">
+                <div class="col-lg-3 col-md-6">
+                  <div class="card card-outline card-primary">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                          <h6 class="mb-1">Active Clients</h6>
+                          <span class="fs-3 fw-semibold" id="dashboard-active-clients">312</span>
+                        </div>
+                        <i class="bi bi-people-fill fs-1 text-primary"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                  <div class="card card-outline card-warning">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                          <h6 class="mb-1">Pending KYC</h6>
+                          <span class="fs-3 fw-semibold" id="dashboard-pending-kyc">32</span>
+                        </div>
+                        <i class="bi bi-clock-history fs-1 text-warning"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                  <div class="card card-outline card-danger">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                          <h6 class="mb-1">Suspicious Transactions</h6>
+                          <span class="fs-3 fw-semibold" id="dashboard-suspicious-transactions">18</span>
+                        </div>
+                        <i class="bi bi-exclamation-triangle-fill fs-1 text-danger"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                  <div class="card card-outline card-success">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                          <h6 class="mb-1">SAR Reports</h6>
+                          <span class="fs-3 fw-semibold" id="dashboard-sar-reports">9</span>
+                        </div>
+                        <i class="bi bi-file-earmark-text-fill fs-1 text-success"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-lg-6">
+                  <div class="card card-outline card-info">
+                    <div class="card-header">
+                      <h5 class="card-title mb-0">KYC Completion</h5>
+                    </div>
+                    <div class="card-body">
+                      <div id="kyc-chart" style="min-height: 320px;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-6">
+                  <div class="card card-outline card-secondary">
+                    <div class="card-header">
+                      <h5 class="card-title mb-0">Risk Overview</h5>
+                    </div>
+                    <div class="card-body">
+                      <div id="risk-chart" style="min-height: 320px;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card-outline card-warning mb-4">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Alerts & Notifications</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <span class="badge bg-danger me-2">High</span>
+                      Transaction flagged for review on <strong>Zenith Capital</strong>
+                    </li>
+                    <li class="list-group-item">
+                      <span class="badge bg-warning text-dark me-2">Medium</span>
+                      New KYC document uploaded for <strong>Apex Ventures</strong>
+                    </li>
+                    <li class="list-group-item">
+                      <span class="badge bg-success me-2">Low</span>
+                      User <strong>Admin Officer</strong> signed in from a new device
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="card card-outline card-primary">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Transaction Trends</h5>
+                </div>
+                <div class="card-body">
+                  <div id="transactions-chart" style="min-height: 280px;"></div>
+                </div>
+              </div>
+            </section>
+
+            <section id="clients-page" class="page-section d-none">
+              <div class="card card-outline card-secondary mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="card-title mb-0">Clients</h5>
+                  <button type="button" class="btn btn-primary btn-sm" id="add-client-btn">Add Client</button>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label" for="client-search">Search customers</label>
+                      <input type="search" class="form-control" id="client-search" placeholder="Name, username, ID or nationality" />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="client-status-filter">KYC Status</label>
+                      <select class="form-select" id="client-status-filter">
+                        <option value="">All statuses</option>
+                        <option value="Verified">Verified</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Failed">Failed</option>
+                        <option value="Expired">Expired</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="client-risk-filter">Risk Level</label>
+                      <select class="form-select" id="client-risk-filter">
+                        <option value="">All risks</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="client-country-filter">Country</label>
+                      <select class="form-select" id="client-country-filter">
+                        <option value="">All countries</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="UAE">UAE</option>
+                        <option value="South Korea">South Korea</option>
+                      </select>
+                    </div>
+                    <div class="col-md-1">
+                      <label class="form-label" for="client-account-filter">Account</label>
+                      <select class="form-select" id="client-account-filter">
+                        <option value="">Any</option>
+                        <option value="Active">Active</option>
+                        <option value="Suspended">Suspended</option>
+                        <option value="Closed">Closed</option>
+                      </select>
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                      <button type="button" class="btn btn-outline-primary w-100" id="client-refresh-btn">Refresh</button>
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-hover table-striped table-compact" id="clients-table">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Player ID</th>
+                          <th>Username</th>
+                          <th>Full Name</th>
+                          <th>Account Type</th>
+                          <th>Account Status</th>
+                          <th>KYC Status</th>
+                          <th>Risk Score</th>
+                          <th>Risk Level</th>
+                          <th>Country / Jurisdiction</th>
+                          <th>Nationality</th>
+                          <th>ID Type</th>
+                          <th>ID Number</th>
+                          <th>Date of Birth</th>
+                          <th>Address Verification</th>
+                          <th>Source of Funds</th>
+                          <th>Occupation / Business Type</th>
+                          <th>Registration Date</th>
+                          <th>Last Login</th>
+                          <th>Device Fingerprint</th>
+                          <th>IP History Flag</th>
+                          <th>Assigned Compliance Officer</th>
+                          <th>Investigation Status</th>
+                          <th>Notes</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card-outline card-success">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Risk Scoring</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-4">
+                      <div class="border rounded p-3">
+                        <h6>High Risk</h6>
+                        <p class="fs-4 fw-semibold" id="client-high-risk">1</p>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="border rounded p-3">
+                        <h6>Medium Risk</h6>
+                        <p class="fs-4 fw-semibold" id="client-medium-risk">2</p>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="border rounded p-3">
+                        <h6>Low Risk</h6>
+                        <p class="fs-4 fw-semibold" id="client-low-risk">1</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="kyc-page" class="page-section d-none">
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <div class="card card-outline card-success">
+                    <div class="card-body">
+                      <h6 class="mb-1">Approved</h6>
+                      <span class="fs-3 fw-semibold" id="kyc-approved-count">3</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card card-outline card-warning">
+                    <div class="card-body">
+                      <h6 class="mb-1">Pending</h6>
+                      <span class="fs-3 fw-semibold" id="kyc-pending-count">2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card card-outline card-danger">
+                    <div class="card-body">
+                      <h6 class="mb-1">Rejected</h6>
+                      <span class="fs-3 fw-semibold" id="kyc-rejected-count">1</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card-outline card-info mb-4">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Document Upload</h5>
+                </div>
+                <div class="card-body">
+                  <form id="kyc-upload-form" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                      <label class="form-label" for="kyc-client-select">Client</label>
+                      <select class="form-select" id="kyc-client-select"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="kyc-document-select">Document Type</label>
+                      <select class="form-select" id="kyc-document-select">
+                        <option value="Passport">Passport</option>
+                        <option value="Utility Bill">Utility Bill</option>
+                        <option value="ID Card">ID Card</option>
+                        <option value="Proof of Address">Proof of Address</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="kyc-file-input">Choose File</label>
+                      <input class="form-control" type="file" id="kyc-file-input" />
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Upload Document</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card card-outline card-secondary">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">KYC Status & Documents</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label" for="kyc-search">Search KYC</label>
+                      <input type="search" class="form-control" id="kyc-search" placeholder="Customer or document ID" />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label" for="kyc-status-filter">Status</label>
+                      <select class="form-select" id="kyc-status-filter">
+                        <option value="">All statuses</option>
+                        <option value="Approved">Verified</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Rejected">Rejected</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                      <button type="button" class="btn btn-outline-primary w-100" id="kyc-refresh-btn">Refresh</button>
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-striped table-hover table-compact" id="kyc-table">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Client ID</th>
+                          <th>Full Name</th>
+                          <th>ID Type</th>
+                          <th>ID Number</th>
+                          <th>Document Upload Status</th>
+                          <th>Facial Verification</th>
+                          <th>Address Verification</th>
+                          <th>Nationality</th>
+                          <th>Date of Birth</th>
+                          <th>Risk Level</th>
+                          <th>Source of Funds</th>
+                          <th>Sanctions Screening</th>
+                          <th>PEP Status</th>
+                          <th>Verification Date</th>
+                          <th>Expiry Date</th>
+                          <th>Reviewer Notes</th>
+                          <th>Assigned Compliance Officer</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="transactions-page" class="page-section d-none">
+              <div class="card card-outline card-info mb-4">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Filters</h5>
+                </div>
+                <div class="card-body">
+                  <form id="transaction-filter-form" class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                      <label class="form-label" for="transaction-search">Search transactions</label>
+                      <input type="search" class="form-control" id="transaction-search" placeholder="Player, Txn ID, location, or flag" />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="filter-client">Player</label>
+                      <select class="form-select" id="filter-client">
+                        <option value="">All players</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="filter-transaction-type">Transaction Type</label>
+                      <select class="form-select" id="filter-transaction-type">
+                        <option value="">Any type</option>
+                        <option value="Deposit">Deposit</option>
+                        <option value="Withdrawal">Withdrawal</option>
+                        <option value="Transfer">Transfer</option>
+                        <option value="Bonus">Bonus</option>
+                        <option value="Adjustment">Adjustment</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="filter-sar-status">SAR Status</label>
+                      <select class="form-select" id="filter-sar-status">
+                        <option value="">Any</option>
+                        <option value="Yes">Yes</option>
+                        <option value="Pending">Pending</option>
+                        <option value="No">No</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="filter-transaction-country">Country</label>
+                      <select class="form-select" id="filter-transaction-country">
+                        <option value="">All countries</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="UAE">UAE</option>
+                        <option value="South Korea">South Korea</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                      </select>
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                      <button type="submit" class="btn btn-primary w-100">Apply</button>
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                      <button type="button" class="btn btn-outline-primary w-100" id="transaction-refresh-btn">Refresh</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card card-outline card-secondary">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Transaction Monitoring</h5>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-striped table-hover table-compact" id="transactions-table">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Transaction ID</th>
+                          <th>Player ID</th>
+                          <th>Username</th>
+                          <th>Transaction Type</th>
+                          <th>Amount</th>
+                          <th>Currency</th>
+                          <th>Payment Method</th>
+                          <th>Crypto Wallet</th>
+                          <th>Deposit Frequency</th>
+                          <th>Withdrawal Frequency</th>
+                          <th>Total Deposits (30d)</th>
+                          <th>Total Withdrawals (30d)</th>
+                          <th>Net Position</th>
+                          <th>Betting Volume</th>
+                          <th>Game Category</th>
+                          <th>Win/Loss Ratio</th>
+                          <th>Bonus Usage</th>
+                          <th>Timestamp</th>
+                          <th>Location / IP</th>
+                          <th>Device Used</th>
+                          <th>VPN / Proxy</th>
+                          <th>AML Flags</th>
+                          <th>SAR Triggered</th>
+                          <th>Risk Score</th>
+                          <th>Compliance Review Status</th>
+                          <th>Compliance Officer</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="sar-reports-page" class="page-section d-none">
+              <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                  <div class="card card-outline card-secondary">
+                    <div class="card-body">
+                      <h6 class="mb-1">Draft</h6>
+                      <span class="fs-3 fw-semibold" id="sar-draft-count">2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card card-outline card-warning">
+                    <div class="card-body">
+                      <h6 class="mb-1">Submitted</h6>
+                      <span class="fs-3 fw-semibold" id="sar-submitted-count">3</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card card-outline card-info">
+                    <div class="card-body">
+                      <h6 class="mb-1">Under Review</h6>
+                      <span class="fs-3 fw-semibold" id="sar-review-count">2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card card-outline card-success">
+                    <div class="card-body">
+                      <h6 class="mb-1">Approved</h6>
+                      <span class="fs-3 fw-semibold" id="sar-approved-count">2</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card-outline card-primary mb-4">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Create SAR Report</h5>
+                </div>
+                <div class="card-body">
+                  <form id="sar-form" class="row g-3">
+                    <div class="col-md-4">
+                      <label class="form-label" for="sar-client-select">Client</label>
+                      <select class="form-select" id="sar-client-select"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="sar-amount">Amount</label>
+                      <input type="number" id="sar-amount" class="form-control" placeholder="Amount" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="sar-status-select">Status</label>
+                      <select class="form-select" id="sar-status-select">
+                        <option value="Draft">Draft</option>
+                        <option value="Submitted">Submitted</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Approved">Approved</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="sar-description">Description</label>
+                      <textarea class="form-control" id="sar-description" rows="3" placeholder="Describe the suspicious activity"></textarea>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Create SAR Report</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card card-outline card-secondary">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">SAR Reports</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label" for="sar-search">Search SAR</label>
+                      <input type="search" class="form-control" id="sar-search" placeholder="Customer, SAR ID, or transaction" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="sar-status-filter">Status</label>
+                      <select class="form-select" id="sar-status-filter">
+                        <option value="">All statuses</option>
+                        <option value="Submitted">Submitted</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Approved">Closed</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                      <button type="button" class="btn btn-outline-primary w-100" id="sar-refresh-btn">Refresh</button>
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-striped table-hover table-compact" id="sar-table">
+                      <thead class="table-light">
+                        <tr>
+                          <th>SAR Case ID</th>
+                          <th>Player ID</th>
+                          <th>Username</th>
+                          <th>Full Name</th>
+                          <th>Date Flagged</th>
+                          <th>Trigger Type</th>
+                          <th>Description</th>
+                          <th>Linked Transaction IDs</th>
+                          <th>Amount</th>
+                          <th>Risk Score</th>
+                          <th>Source of Alert</th>
+                          <th>Investigation Status</th>
+                          <th>Assigned Investigator</th>
+                          <th>Evidence Attached</th>
+                          <th>Regulatory Report Filed</th>
+                          <th>Jurisdiction Risk Level</th>
+                          <th>Recommended Action</th>
+                          <th>Date Opened</th>
+                          <th>Date Closed</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="records-page" class="page-section d-none">
+              <div class="card card-outline card-info mb-4">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Upload & Retention</h5>
+                </div>
+                <div class="card-body">
+                  <form id="record-upload-form" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                      <label class="form-label" for="record-client-select">Client</label>
+                      <select class="form-select" id="record-client-select"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="record-type-select">Document Type</label>
+                      <select class="form-select" id="record-type-select">
+                        <option>Passport</option>
+                        <option>Agreement</option>
+                        <option>Statement</option>
+                        <option>Proof of Address</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="record-file-input">File</label>
+                      <input class="form-control" type="file" id="record-file-input" />
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Upload Record</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card card-outline card-secondary">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Records</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label" for="record-search">Search records</label>
+                      <input type="search" class="form-control" id="record-search" placeholder="Search document or customer" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="record-status-filter">Verification Status</label>
+                      <select class="form-select" id="record-status-filter">
+                        <option value="">All statuses</option>
+                        <option value="Verified">Verified</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Rejected">Rejected</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                      <button type="button" class="btn btn-outline-primary w-100" id="record-refresh-btn">Refresh Records</button>
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="records-table">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Record ID</th>
+                          <th>Document Name</th>
+                          <th>Document Type</th>
+                          <th>Client Name</th>
+                          <th>Uploaded By</th>
+                          <th>Date Uploaded</th>
+                          <th>Retention Expiry</th>
+                          <th>Access Level</th>
+                          <th>Verification Status</th>
+                          <th>Storage Location</th>
+                          <th>File Size</th>
+                          <th>Notes</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="users-page" class="page-section d-none">
+              <div class="card card-outline card-secondary mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="card-title mb-0">Compliance Team</h5>
+                  <button type="button" class="btn btn-primary btn-sm" id="add-user-btn"><i class="fas fa-user-plus me-2"></i>Add User</button>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label" for="user-search">Search team members</label>
+                      <input type="search" class="form-control" id="user-search" placeholder="Name or email" />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label" for="user-role-filter">Role</label>
+                      <select class="form-select" id="user-role-filter">
+                        <option value="">All roles</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Compliance Officer">Compliance Officer</option>
+                        <option value="Reviewer">Reviewer</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label" for="user-status-filter">Account Status</label>
+                      <select class="form-select" id="user-status-filter">
+                        <option value="">All statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Disabled">Disabled</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-striped table-hover table-compact" id="users-table">
+                      <thead class="table-light">
+                        <tr>
+                          <th>User ID</th>
+                          <th>Full Name</th>
+                          <th>Role</th>
+                          <th>Email</th>
+                          <th>Account Status</th>
+                          <th>Last Login</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="audit-logs-page" class="page-section d-none">
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <div class="card card-outline card-secondary">
+                    <div class="card-body">
+                      <h6 class="mb-1">Login Events</h6>
+                      <span class="fs-3 fw-semibold" id="audit-login-count">128</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card card-outline card-warning">
+                    <div class="card-body">
+                      <h6 class="mb-1">Profile Changes</h6>
+                      <span class="fs-3 fw-semibold" id="audit-change-count">54</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card card-outline card-success">
+                    <div class="card-body">
+                      <h6 class="mb-1">System Events</h6>
+                      <span class="fs-3 fw-semibold" id="audit-system-count">24</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card-outline card-secondary">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Audit Log</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label" for="audit-search">Search audit</label>
+                      <input type="search" class="form-control" id="audit-search" placeholder="User, action, or entity" />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label" for="audit-category-filter">Category</label>
+                      <select class="form-select" id="audit-category-filter">
+                        <option value="">All categories</option>
+                        <option value="Authentication">Authentication</option>
+                        <option value="SAR Management">SAR Management</option>
+                        <option value="Transaction Monitoring">Transaction Monitoring</option>
+                        <option value="Settings">Settings</option>
+                        <option value="Records Management">Records Management</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                      <button type="button" class="btn btn-outline-primary w-100" id="audit-refresh-btn">Refresh</button>
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-striped table-hover table-compact" id="audit-table">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Log ID</th>
+                          <th>Timestamp</th>
+                          <th>User ID</th>
+                          <th>Full Name</th>
+                          <th>Role</th>
+                          <th>Action Type</th>
+                          <th>Target Module</th>
+                          <th>Target Record ID</th>
+                          <th>IP Address</th>
+                          <th>Device Info</th>
+                          <th>Location</th>
+                          <th>Change Description</th>
+                          <th>Risk Event</th>
+                          <th>Status</th>
+                          <th>Notes</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="settings-page" class="page-section d-none">
+              <div class="card card-outline card-primary mb-4">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">AML Thresholds</h5>
+                </div>
+                <div class="card-body">
+                  <form id="settings-form" class="row g-3">
+                    <div class="col-md-4">
+                      <label class="form-label" for="threshold-amount">Suspicious Amount</label>
+                      <input type="number" class="form-control" id="threshold-amount" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="threshold-score">Risk Score Threshold</label>
+                      <input type="number" class="form-control" id="threshold-score" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="notification-method">Notification Method</label>
+                      <select class="form-select" id="notification-method">
+                        <option value="email">Email</option>
+                        <option value="sms">SMS</option>
+                        <option value="in-app">In-app</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="default-role">Default Role</label>
+                      <select class="form-select" id="default-role">
+                        <option value="AML Analyst">AML Analyst</option>
+                        <option value="Compliance Officer">Compliance Officer</option>
+                        <option value="Reviewer">Reviewer</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card card-outline card-secondary">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Role Permissions</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group">
+                    <li class="list-group-item">Compliance Officer: Manage workflows, approve SARs, review logs</li>
+                    <li class="list-group-item">AML Analyst: Track transactions, submit SARs, manage records</li>
+                    <li class="list-group-item">Reviewer: Audit approvals, review KYC, confirm changes</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <!--end::App Content-->
+      </main>
+
+      <div class="modal fade" id="clientModal" tabindex="-1" aria-labelledby="clientModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content">
+            <form id="client-form" class="needs-validation" novalidate>
+              <div class="modal-header">
+                <h5 class="modal-title" id="clientModalLabel">Client profile</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <input type="hidden" id="client-id" />
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="client-name">Name</label>
+                    <input type="text" id="client-name" class="form-control" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="client-company">Company</label>
+                    <input type="text" id="client-company" class="form-control" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="client-email">Email</label>
+                    <input type="email" id="client-email" class="form-control" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="client-risk">Risk Level</label>
+                    <select id="client-risk" class="form-select">
+                      <option>Low</option>
+                      <option>Medium</option>
+                      <option>High</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="client-kyc">KYC Status</label>
+                    <select id="client-kyc" class="form-select">
+                      <option>Complete</option>
+                      <option>Incomplete</option>
+                      <option>Expired</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="client-score">Risk Score</label>
+                    <input type="number" id="client-score" class="form-control" min="0" max="100" required />
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save Client</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+          <div class="modal-content">
+            <form id="user-form" class="needs-validation" novalidate>
+              <div class="modal-header">
+                <h5 class="modal-title" id="userModalLabel">Manage User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <input type="hidden" id="user-id" />
+                <div class="row g-3">
+                  <div class="col-md-12">
+                    <label class="form-label" for="user-fullname">Full Name</label>
+                    <input type="text" id="user-fullname" class="form-control" required />
+                  </div>
+                  <div class="col-md-12">
+                    <label class="form-label" for="user-email">Email</label>
+                    <input type="email" id="user-email" class="form-control" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="user-role">Role</label>
+                    <select id="user-role" class="form-select">
+                      <option>Admin</option>
+                      <option>Compliance Officer</option>
+                      <option>Reviewer</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="user-status">Account Status</label>
+                    <select id="user-status" class="form-select">
+                      <option>Active</option>
+                      <option>Disabled</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save User</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!--end::App Main-->
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <!--begin::To the end-->
+        <div class="float-end d-none d-sm-inline">Anything you want</div>
+        <!--end::To the end-->
+        <!--begin::Copyright-->
+        <strong>
+          Copyright &copy; 2014-2026&nbsp;
+          <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io || Vibe Coded by Efren Gayosa</a>.
+        </strong>
+        All rights reserved.
+        <!--end::Copyright-->
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
+    <script src="./js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)--><!--begin::OverlayScrollbars Configure-->
+    <script>
+      const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
+      const Default = {
+        scrollbarTheme: 'os-theme-light',
+        scrollbarAutoHide: 'leave',
+        scrollbarClickScroll: true,
+      };
+      document.addEventListener('DOMContentLoaded', function () {
+        const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
+
+        // Disable OverlayScrollbars on mobile devices to prevent touch interference
+        const isMobile = window.innerWidth <= 992;
+
+        if (
+          sidebarWrapper &&
+          OverlayScrollbarsGlobal?.OverlayScrollbars !== undefined &&
+          !isMobile
+        ) {
+          OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
+            scrollbars: {
+              theme: Default.scrollbarTheme,
+              autoHide: Default.scrollbarAutoHide,
+              clickScroll: Default.scrollbarClickScroll,
+            },
+          });
+        }
+      });
+    </script>
+    <!--end::OverlayScrollbars Configure--><!--begin::Color Mode Toggle (#6010)-->
+    <script>
+      (() => {
+        'use strict';
+
+        const STORAGE_KEY = 'lte-theme';
+
+        const getStoredTheme = () => localStorage.getItem(STORAGE_KEY);
+        const setStoredTheme = (theme) => localStorage.setItem(STORAGE_KEY, theme);
+
+        const prefersDark = () => globalThis.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        const getPreferredTheme = () => {
+          const stored = getStoredTheme();
+          if (stored) return stored;
+          return prefersDark() ? 'dark' : 'light';
+        };
+
+        const setTheme = (theme) => {
+          const resolved = theme === 'auto' ? (prefersDark() ? 'dark' : 'light') : theme;
+          document.documentElement.setAttribute('data-bs-theme', resolved);
+        };
+
+        setTheme(getPreferredTheme());
+
+        const showActiveTheme = (theme) => {
+          // Highlight the active dropdown option
+          document.querySelectorAll('[data-bs-theme-value]').forEach((el) => {
+            el.classList.remove('active');
+            el.setAttribute('aria-pressed', 'false');
+            const check = el.querySelector('.bi-check-lg');
+            if (check) check.classList.add('d-none');
+          });
+          const active = document.querySelector(`[data-bs-theme-value="${theme}"]`);
+          if (active) {
+            active.classList.add('active');
+            active.setAttribute('aria-pressed', 'true');
+            const check = active.querySelector('.bi-check-lg');
+            if (check) check.classList.remove('d-none');
+          }
+          // Sync the topbar trigger icon
+          document.querySelectorAll('[data-lte-theme-icon]').forEach((icon) => {
+            icon.classList.toggle('d-none', icon.dataset.lteThemeIcon !== theme);
+          });
+        };
+
+        globalThis.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          const stored = getStoredTheme();
+          if (!stored || stored === 'auto') setTheme(getPreferredTheme());
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+          showActiveTheme(getPreferredTheme());
+          document.querySelectorAll('[data-bs-theme-value]').forEach((toggle) => {
+            toggle.addEventListener('click', () => {
+              const theme = toggle.getAttribute('data-bs-theme-value');
+              setStoredTheme(theme);
+              setTheme(theme);
+              showActiveTheme(theme);
+            });
+          });
+        });
+      })();
+    </script>
+    <!--end::Color Mode Toggle-->
+
+    <!-- OPTIONAL SCRIPTS -->
+
+    <!-- apexcharts -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.min.js"
+      integrity="sha256-+vh8GkaU7C9/wbSLIcwq82tQ2wTf44aOHA8HlBMwRI8="
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      (function () {
+        const routeMap = {
+          dashboard: { title: 'Dashboard' },
+          clients: { title: 'Client KYC Registry' },
+          kyc: { title: 'KYC Documents' },
+          transactions: { title: 'Transaction Monitoring' },
+          'sar-reports': { title: 'SAR Reports' },
+          records: { title: 'AML Document Records' },
+          users: { title: 'User Management' },
+          'audit-logs': { title: 'Audit Logs' },
+          settings: { title: 'Settings' },
+        };
+
+        const appState = {
+          clients: [
+            {
+              id: 'C-1001',
+              username: 'ostone',
+              fullName: 'Olivia Stone',
+              accountType: 'High Roller',
+              accountStatus: 'Active',
+              kycStatus: 'Verified',
+              riskScore: 22,
+              riskLevel: 'Low',
+              country: 'Canada',
+              jurisdiction: 'Ontario',
+              nationality: 'Canadian',
+              idType: 'Passport',
+              idNumber: 'P-987654321',
+              dob: '1985-03-15',
+              addressVerification: 'Verified',
+              sourceOfFunds: 'Employment Income',
+              occupation: 'Investment Manager',
+              registrationDate: '2021-02-14',
+              lastLogin: '2026-05-25 14:32:00',
+              deviceFingerprint: 'DFP-61A8F2',
+              ipHistoryFlag: 'No',
+              complianceOfficer: 'Jane Smith',
+              investigationStatus: 'Clear',
+              notes: 'Player under normal monitoring',
+              company: 'Northbank Holdings',
+              volume30days: 125000,
+              sarFlagged: 'No',
+              sarReason: '',
+              lastUpdated: '2026-05-25 14:32:00',
+              email: 'olivia.stone@northbank.com',
+            },
+            {
+              id: 'C-1002',
+              username: 'mchen',
+              fullName: 'Marcus Chen',
+              accountType: 'VIP',
+              accountStatus: 'Suspended',
+              kycStatus: 'Pending',
+              riskScore: 56,
+              riskLevel: 'Medium',
+              country: 'Singapore',
+              jurisdiction: 'SG',
+              nationality: 'Singaporean',
+              idType: 'National ID',
+              idNumber: 'NID-456789012',
+              dob: '1978-07-22',
+              addressVerification: 'Pending',
+              sourceOfFunds: 'Business Revenue',
+              occupation: 'Financial Director',
+              registrationDate: '2019-11-05',
+              lastLogin: '2026-05-24 11:15:00',
+              deviceFingerprint: 'DFP-51B9C1',
+              ipHistoryFlag: 'Yes',
+              complianceOfficer: 'Robert Johnson',
+              investigationStatus: 'Under Review',
+              notes: 'High-value transfer pattern detected',
+              company: 'Zenith Capital',
+              volume30days: 325000,
+              sarFlagged: 'Yes',
+              sarReason: 'High-value transfer pattern',
+              lastUpdated: '2026-05-24 11:15:00',
+              email: 'marcus.chen@zenith.com',
+            },
+            {
+              id: 'C-1003',
+              username: 'ayusuf',
+              fullName: 'Amina Yusuf',
+              accountType: 'Standard',
+              accountStatus: 'Active',
+              kycStatus: 'Expired',
+              riskScore: 88,
+              riskLevel: 'High',
+              country: 'UAE',
+              jurisdiction: 'Dubai',
+              nationality: 'Emirati',
+              idType: 'Driver License',
+              idNumber: 'DL-123456789',
+              dob: '1992-11-08',
+              addressVerification: 'Failed',
+              sourceOfFunds: 'Real Estate',
+              occupation: 'Business Owner',
+              registrationDate: '2022-06-08',
+              lastLogin: '2026-05-22 11:45:00',
+              deviceFingerprint: 'DFP-92F1A7',
+              ipHistoryFlag: 'Yes',
+              complianceOfficer: 'Maria Garcia',
+              investigationStatus: 'Escalated',
+              notes: 'Multiple structuring transactions under review',
+              company: 'Apex Ventures',
+              volume30days: 520000,
+              sarFlagged: 'Yes',
+              sarReason: 'Multiple structuring transactions',
+              lastUpdated: '2026-05-20 09:45:00',
+              email: 'amina.yusuf@apex.com',
+            },
+            {
+              id: 'C-1004',
+              username: 'jpark',
+              fullName: 'Jae Park',
+              accountType: 'VIP',
+              accountStatus: 'Active',
+              kycStatus: 'Verified',
+              riskScore: 64,
+              riskLevel: 'Medium',
+              country: 'South Korea',
+              jurisdiction: 'Seoul',
+              nationality: 'South Korean',
+              idType: 'Passport',
+              idNumber: 'P-555666777',
+              dob: '1988-05-19',
+              addressVerification: 'Verified',
+              sourceOfFunds: 'Trade / Import-Export',
+              occupation: 'Supply Chain Manager',
+              registrationDate: '2020-09-14',
+              lastLogin: '2026-05-23 16:20:00',
+              deviceFingerprint: 'DFP-73E2D4',
+              ipHistoryFlag: 'No',
+              complianceOfficer: 'David Lee',
+              investigationStatus: 'Clear',
+              notes: 'Review completed, no further action',
+              company: 'Atlas Group',
+              volume30days: 245000,
+              sarFlagged: 'No',
+              sarReason: '',
+              lastUpdated: '2026-05-25 16:20:00',
+              email: 'jae.park@atlascorp.com',
+            },
+          ],
+          kycRecords: [
+            {
+              clientId: 'C-1001',
+              fullName: 'Olivia Stone',
+              idType: 'Passport',
+              idNumber: 'P-987654321',
+              documentUploadStatus: 'Uploaded',
+              facialVerificationStatus: 'Passed',
+              addressVerification: 'Verified',
+              nationality: 'Canadian',
+              dob: '1985-03-15',
+              riskLevel: 'Low',
+              sourceOfFundsDeclaration: 'Employment Income',
+              sanctionsScreeningResult: 'Clear',
+              pepStatus: 'No',
+              verificationDate: '2026-04-15',
+              expiryDate: '2030-01-15',
+              reviewerNotes: 'Document verified successfully',
+              complianceOfficerAssigned: 'Jane Smith',
+              documentType: 'Passport',
+              documentId: 'P-987654321',
+              issueDate: '2020-01-15',
+              status: 'Approved',
+              verificationLevel: 'Enhanced',
+              uploadedBy: 'Olivia Stone',
+              submittedDate: '2026-04-10',
+              verifiedDate: '2026-04-15',
+              notes: 'Document verified successfully',
+            },
+            {
+              clientId: 'C-1002',
+              fullName: 'Marcus Chen',
+              idType: 'Utility Bill',
+              idNumber: 'UB-20260515',
+              documentUploadStatus: 'Uploaded',
+              facialVerificationStatus: 'Pending',
+              addressVerification: 'Pending',
+              nationality: 'Singaporean',
+              dob: '1978-07-22',
+              riskLevel: 'Medium',
+              sourceOfFundsDeclaration: 'Business Revenue',
+              sanctionsScreeningResult: 'Clear',
+              pepStatus: 'No',
+              verificationDate: '',
+              expiryDate: '2026-07-20',
+              reviewerNotes: 'Awaiting secondary verification',
+              complianceOfficerAssigned: 'Robert Johnson',
+              documentType: 'Utility Bill',
+              documentId: 'UB-20260515',
+              issueDate: '2026-04-20',
+              status: 'Pending',
+              verificationLevel: 'Standard',
+              uploadedBy: 'Marcus Chen',
+              submittedDate: '2026-05-18',
+              verifiedDate: null,
+              notes: 'Awaiting secondary verification',
+            },
+            {
+              clientId: 'C-1003',
+              fullName: 'Amina Yusuf',
+              idType: 'ID Card',
+              idNumber: 'ID-111222333',
+              documentUploadStatus: 'Uploaded',
+              facialVerificationStatus: 'Failed',
+              addressVerification: 'Failed',
+              nationality: 'Emirati',
+              dob: '1992-11-08',
+              riskLevel: 'High',
+              sourceOfFundsDeclaration: 'Real Estate',
+              sanctionsScreeningResult: 'Clear',
+              pepStatus: 'No',
+              verificationDate: '2026-05-05',
+              expiryDate: '2024-06-10',
+              reviewerNotes: 'Document expired - resubmission required',
+              complianceOfficerAssigned: 'Maria Garcia',
+              documentType: 'ID Card',
+              documentId: 'ID-111222333',
+              issueDate: '2018-06-10',
+              status: 'Rejected',
+              verificationLevel: 'Basic',
+              uploadedBy: 'Amina Yusuf',
+              submittedDate: '2026-05-02',
+              verifiedDate: '2026-05-05',
+              notes: 'Document expired - resubmission required',
+            },
+            {
+              clientId: 'C-1004',
+              fullName: 'Jae Park',
+              idType: 'Proof of Address',
+              idNumber: 'PA-987654',
+              documentUploadStatus: 'Uploaded',
+              facialVerificationStatus: 'Passed',
+              addressVerification: 'Verified',
+              nationality: 'South Korean',
+              dob: '1988-05-19',
+              riskLevel: 'Low',
+              sourceOfFundsDeclaration: 'Trade / Import-Export',
+              sanctionsScreeningResult: 'Clear',
+              pepStatus: 'No',
+              verificationDate: '2026-05-23',
+              expiryDate: '2026-12-31',
+              reviewerNotes: 'All documents verified',
+              complianceOfficerAssigned: 'David Lee',
+              documentType: 'Proof of Address',
+              documentId: 'PA-987654',
+              issueDate: '2026-01-01',
+              status: 'Approved',
+              verificationLevel: 'Enhanced',
+              uploadedBy: 'Jae Park',
+              submittedDate: '2026-05-22',
+              verifiedDate: '2026-05-23',
+              notes: 'All documents verified',
+            },
+          ],
+          transactions: [
+            {
+              id: 'T-2026-001',
+              playerId: 'C-1001',
+              username: 'ostone',
+              transactionType: 'Deposit',
+              amount: 8200,
+              currency: 'USD',
+              paymentMethod: 'Bank Transfer',
+              cryptoWalletAddress: '',
+              depositFrequency24h: '1',
+              withdrawalFrequency7d: '0',
+              totalDeposits30d: 8200,
+              totalWithdrawals30d: 0,
+              netPosition: -3200,
+              bettingVolume: 13200,
+              gameCategory: 'Slots',
+              winLossRatio: '0.72',
+              bonusUsage: 'Yes ($150)',
+              timestamp: '2026-05-20 14:32:00',
+              locationIp: 'Toronto, CA / 198.51.100.12',
+              deviceUsed: 'Desktop',
+              vpnProxy: 'No',
+              amlFlags: 'None',
+              sarTriggered: 'No',
+              riskScoreAtTxnTime: 22,
+              complianceReviewStatus: 'Reviewed',
+              complianceOfficer: 'Jane Smith',
+              risk: 'Low',
+              country: 'Canada',
+            },
+            {
+              id: 'T-2026-002',
+              playerId: 'C-1002',
+              username: 'mchen',
+              transactionType: 'Transfer',
+              amount: 18900,
+              currency: 'USD',
+              paymentMethod: 'International Wire',
+              cryptoWalletAddress: '',
+              depositFrequency24h: '2',
+              withdrawalFrequency7d: '1',
+              totalDeposits30d: 48200,
+              totalWithdrawals30d: 16000,
+              netPosition: -7200,
+              bettingVolume: 29200,
+              gameCategory: 'Poker',
+              winLossRatio: '0.40',
+              bonusUsage: 'No',
+              timestamp: '2026-05-21 09:15:00',
+              locationIp: 'Singapore / 203.0.113.7',
+              deviceUsed: 'Desktop',
+              vpnProxy: 'Yes',
+              amlFlags: 'Structuring, High velocity',
+              sarTriggered: 'Yes',
+              riskScoreAtTxnTime: 76,
+              complianceReviewStatus: 'Flagged',
+              complianceOfficer: 'Robert Johnson',
+              risk: 'High',
+              country: 'Singapore',
+            },
+            {
+              id: 'T-2026-003',
+              playerId: 'C-1003',
+              username: 'ayusuf',
+              transactionType: 'Withdrawal',
+              amount: 12600,
+              currency: 'USD',
+              paymentMethod: 'Crypto',
+              cryptoWalletAddress: '0xA3f2...9D7E',
+              depositFrequency24h: '0',
+              withdrawalFrequency7d: '3',
+              totalDeposits30d: 72000,
+              totalWithdrawals30d: 36500,
+              netPosition: 15500,
+              bettingVolume: 54000,
+              gameCategory: 'Blackjack',
+              winLossRatio: '0.80',
+              bonusUsage: 'Yes ($320)',
+              timestamp: '2026-05-22 11:45:00',
+              locationIp: 'Dubai, UAE / 198.51.100.67',
+              deviceUsed: 'Mobile',
+              vpnProxy: 'Yes',
+              amlFlags: 'Rapid movement, Bonus abuse',
+              sarTriggered: 'Pending',
+              riskScoreAtTxnTime: 88,
+              complianceReviewStatus: 'Pending',
+              complianceOfficer: 'Maria Garcia',
+              risk: 'Medium',
+              country: 'UAE',
+            },
+            {
+              id: 'T-2026-004',
+              playerId: 'C-1004',
+              username: 'jpark',
+              transactionType: 'Bonus',
+              amount: 4300,
+              currency: 'USD',
+              paymentMethod: 'E-wallet',
+              cryptoWalletAddress: '',
+              depositFrequency24h: '1',
+              withdrawalFrequency7d: '0',
+              totalDeposits30d: 18700,
+              totalWithdrawals30d: 2400,
+              netPosition: 8600,
+              bettingVolume: 15400,
+              gameCategory: 'Sports Betting',
+              winLossRatio: '0.95',
+              bonusUsage: 'Yes ($80)',
+              timestamp: '2026-05-23 16:20:00',
+              locationIp: 'Seoul, KR / 203.0.113.45',
+              deviceUsed: 'Desktop',
+              vpnProxy: 'No',
+              amlFlags: 'None',
+              sarTriggered: 'No',
+              riskScoreAtTxnTime: 64,
+              complianceReviewStatus: 'Reviewed',
+              complianceOfficer: 'David Lee',
+              risk: 'Low',
+              country: 'South Korea',
+            },
+            {
+              id: 'T-2026-005',
+              playerId: 'C-1001',
+              username: 'ostone',
+              transactionType: 'Adjustment',
+              amount: 19900,
+              currency: 'USD',
+              paymentMethod: 'Bank Transfer',
+              cryptoWalletAddress: '',
+              depositFrequency24h: '3',
+              withdrawalFrequency7d: '2',
+              totalDeposits30d: 112400,
+              totalWithdrawals30d: 40200,
+              netPosition: -12600,
+              bettingVolume: 98000,
+              gameCategory: 'Poker',
+              winLossRatio: '0.65',
+              bonusUsage: 'No',
+              timestamp: '2026-05-24 13:50:00',
+              locationIp: 'Toronto, CA / 198.51.100.14',
+              deviceUsed: 'Mobile',
+              vpnProxy: 'No',
+              amlFlags: 'Offshore beneficiary',
+              sarTriggered: 'Pending',
+              riskScoreAtTxnTime: 70,
+              complianceReviewStatus: 'Flagged',
+              complianceOfficer: 'Jane Smith',
+              risk: 'High',
+              country: 'Canada',
+            },
+          ],
+          sarReports: [
+            {
+              id: 'SAR-101',
+              playerId: 'C-1002',
+              username: 'mchen',
+              fullName: 'Marcus Chen',
+              dateFlagged: '2026-05-21',
+              triggerType: 'Structuring',
+              description: 'Multiple transactions just below reporting threshold',
+              linkedTxnIds: ['T-2026-002'],
+              amount: 18900,
+              riskScoreAtFlagging: 76,
+              sourceOfAlert: 'System',
+              status: 'Submitted',
+              assignedInvestigator: 'Robert Johnson',
+              evidenceAttached: 'Yes',
+              regulatoryReportFiled: 'Yes',
+              jurisdictionRiskLevel: 'High',
+              recommendedAction: 'Escalate',
+              dateOpened: '2026-05-21',
+              dateClosed: '',
+              createdBy: 'Robert Johnson',
+            },
+            {
+              id: 'SAR-102',
+              playerId: 'C-1003',
+              username: 'ayusuf',
+              fullName: 'Amina Yusuf',
+              dateFlagged: '2026-05-22',
+              triggerType: 'Crypto laundering pattern',
+              description: 'Series of round-dollar transactions to high-risk jurisdictions',
+              linkedTxnIds: ['T-2026-003'],
+              amount: 12600,
+              riskScoreAtFlagging: 88,
+              sourceOfAlert: 'AI Detection',
+              status: 'Under Review',
+              assignedInvestigator: 'Maria Garcia',
+              evidenceAttached: 'Yes',
+              regulatoryReportFiled: 'No',
+              jurisdictionRiskLevel: 'Critical',
+              recommendedAction: 'Monitor',
+              dateOpened: '2026-05-22',
+              dateClosed: '',
+              createdBy: 'Maria Garcia',
+            },
+            {
+              id: 'SAR-103',
+              playerId: 'C-1004',
+              username: 'jpark',
+              fullName: 'Jae Park',
+              dateFlagged: '2026-05-23',
+              triggerType: 'Bonus abuse',
+              description: 'Regular trade transaction - routine processing',
+              linkedTxnIds: ['T-2026-004'],
+              amount: 4300,
+              riskScoreAtFlagging: 42,
+              sourceOfAlert: 'Manual',
+              status: 'Closed',
+              assignedInvestigator: 'David Lee',
+              evidenceAttached: 'No',
+              regulatoryReportFiled: 'No',
+              jurisdictionRiskLevel: 'Medium',
+              recommendedAction: 'Report',
+              dateOpened: '2026-05-23',
+              dateClosed: '2026-05-24',
+              createdBy: 'David Lee',
+            },
+            {
+              id: 'SAR-104',
+              playerId: 'C-1001',
+              username: 'ostone',
+              fullName: 'Olivia Stone',
+              dateFlagged: '2026-05-24',
+              triggerType: 'High-risk jurisdiction',
+              description: 'Investment transfer to offshore jurisdiction above threshold',
+              linkedTxnIds: ['T-2026-005'],
+              amount: 19900,
+              riskScoreAtFlagging: 70,
+              sourceOfAlert: 'System',
+              status: 'Open',
+              assignedInvestigator: 'Jane Smith',
+              evidenceAttached: 'No',
+              regulatoryReportFiled: 'No',
+              jurisdictionRiskLevel: 'High',
+              recommendedAction: 'Freeze',
+              dateOpened: '2026-05-24',
+              dateClosed: '',
+              createdBy: 'Jane Smith',
+            },
+          ],
+          auditLogs: [
+            {
+              logId: 'L-1001',
+              timestamp: '2026-05-25 06:12:00',
+              userId: 'U-1001',
+              fullName: 'Admin Officer',
+              role: 'System Administrator',
+              actionType: 'Login',
+              targetModule: 'Authentication',
+              targetRecordId: 'SESSION-12345',
+              ipAddress: '192.168.1.100',
+              deviceInfo: 'Chrome 126.0 on macOS',
+              location: 'Toronto, Canada',
+              changeDescription: 'User session initiated',
+              riskEventFlag: 'No',
+              status: 'Success',
+              notes: 'Regular login from office',
+            },
+            {
+              logId: 'L-1002',
+              timestamp: '2026-05-25 07:45:00',
+              userId: 'U-1002',
+              fullName: 'Compliance Officer',
+              role: 'Compliance Manager',
+              actionType: 'Edit',
+              targetModule: 'SAR',
+              targetRecordId: 'SAR-102',
+              ipAddress: '192.168.1.105',
+              deviceInfo: 'Firefox 127.0 on Windows',
+              location: 'Singapore',
+              changeDescription: 'SAR status changed from Draft to Under Review',
+              riskEventFlag: 'Yes',
+              status: 'Success',
+              notes: 'SAR moved to review workflow',
+            },
+            {
+              logId: 'L-1003',
+              timestamp: '2026-05-25 08:20:00',
+              userId: 'U-1003',
+              fullName: 'AML Analyst',
+              role: 'Analyst',
+              actionType: 'Flag',
+              targetModule: 'Transactions',
+              targetRecordId: 'T-2026-005',
+              ipAddress: '192.168.1.110',
+              deviceInfo: 'Safari 17.0 on iOS',
+              location: 'Dubai, UAE',
+              changeDescription: 'Transaction flagged for offshore transfer',
+              riskEventFlag: 'Yes',
+              status: 'Success',
+              notes: 'Flagged offshore transfer',
+            },
+            {
+              logId: 'L-1004',
+              timestamp: '2026-05-25 09:05:00',
+              userId: 'U-1001',
+              fullName: 'Admin Officer',
+              role: 'System Administrator',
+              actionType: 'Modify',
+              targetModule: 'Settings',
+              targetRecordId: 'CONFIG-RISK-THRESHOLD',
+              ipAddress: '192.168.1.100',
+              deviceInfo: 'Chrome 126.0 on macOS',
+              location: 'Toronto, Canada',
+              changeDescription: 'Risk threshold changed from 70 to 65',
+              riskEventFlag: 'No',
+              status: 'Success',
+              notes: 'Lowered risk threshold for detection',
+            },
+            {
+              logId: 'L-1005',
+              timestamp: '2026-05-25 10:14:00',
+              userId: 'U-1004',
+              fullName: 'Reviewer',
+              role: 'Senior Reviewer',
+              actionType: 'Approve',
+              targetModule: 'KYC',
+              targetRecordId: 'KYC-001',
+              ipAddress: '192.168.1.115',
+              deviceInfo: 'Edge 126.0 on Windows',
+              location: 'London, UK',
+              changeDescription: 'KYC document verification completed',
+              riskEventFlag: 'No',
+              status: 'Success',
+              notes: 'Document verification complete',
+            },
+            {
+              logId: 'L-1006',
+              timestamp: '2026-05-25 11:02:00',
+              userId: 'U-1001',
+              fullName: 'Admin Officer',
+              role: 'System Administrator',
+              actionType: 'Export',
+              targetModule: 'Records',
+              targetRecordId: 'DOC-12345',
+              ipAddress: '192.168.1.100',
+              deviceInfo: 'Chrome 126.0 on macOS',
+              location: 'Toronto, Canada',
+              changeDescription: 'Compliance report downloaded',
+              riskEventFlag: 'No',
+              status: 'Success',
+              notes: 'Compliance report downloaded',
+            },
+          ],
+          records: [
+            {
+              id: 'R-2601',
+              documentName: 'KYC-1001-Passport-Scan',
+              documentType: 'Passport Scan',
+              clientName: 'Olivia Stone',
+              uploadedBy: 'Officer Smith',
+              dateUploaded: '2026-01-15',
+              retentionExpiry: '2029-01-15',
+              accessLevel: 'Confidential',
+              verificationStatus: 'Verified',
+              storageLocation: 'Vault-A',
+              fileSize: '2.4 MB',
+              notes: 'Client ID verified against government database',
+            },
+            {
+              id: 'R-2602',
+              documentName: 'KYC-1002-NID-Front',
+              documentType: 'National ID',
+              clientName: 'Marcus Chen',
+              uploadedBy: 'Officer Jones',
+              dateUploaded: '2026-02-22',
+              retentionExpiry: '2029-02-22',
+              accessLevel: 'Confidential',
+              verificationStatus: 'Pending',
+              storageLocation: 'Vault-B',
+              fileSize: '1.8 MB',
+              notes: 'Awaiting secondary verification from compliance officer',
+            },
+            {
+              id: 'R-2603',
+              documentName: 'Transaction-2026-001',
+              documentType: 'Transaction Record',
+              clientName: 'Amina Yusuf',
+              uploadedBy: 'System',
+              dateUploaded: '2026-03-10',
+              retentionExpiry: '2034-03-10',
+              accessLevel: 'Restricted',
+              verificationStatus: 'Verified',
+              storageLocation: 'Archive-1',
+              fileSize: '0.5 MB',
+              notes: 'High-value transaction record flagged for SAR',
+            },
+            {
+              id: 'R-2604',
+              documentName: 'SAR-Report-102',
+              documentType: 'SAR Report',
+              clientName: 'Marcus Chen',
+              uploadedBy: 'Compliance Team',
+              dateUploaded: '2026-04-05',
+              retentionExpiry: '2031-04-05',
+              accessLevel: 'Restricted',
+              verificationStatus: 'Verified',
+              storageLocation: 'Archive-2',
+              fileSize: '1.2 MB',
+              notes: 'FinCEN submission record - Reference: FINCEN-2026-0045',
+            },
+            {
+              id: 'R-2605',
+              documentName: 'Audit-Trail-Monthly',
+              documentType: 'Audit Log',
+              clientName: 'System',
+              uploadedBy: 'Admin',
+              dateUploaded: '2026-05-01',
+              retentionExpiry: '2036-05-01',
+              accessLevel: 'Confidential',
+              verificationStatus: 'Verified',
+              storageLocation: 'Archive-3',
+              fileSize: '3.7 MB',
+              notes: 'May 2026 audit trail - 850+ entries',
+            },
+          ],
+          users: [
+            {
+              id: 'U-2001',
+              fullName: 'Jane Smith',
+              role: 'Compliance Officer',
+              email: 'jane.smith@operator.com',
+              status: 'Active',
+              lastLogin: '2026-06-03 09:18:00',
+            },
+            {
+              id: 'U-2002',
+              fullName: 'Robert Johnson',
+              role: 'Reviewer',
+              email: 'robert.johnson@operator.com',
+              status: 'Active',
+              lastLogin: '2026-06-03 08:02:00',
+            },
+            {
+              id: 'U-2003',
+              fullName: 'Maria Garcia',
+              role: 'Admin',
+              email: 'maria.garcia@operator.com',
+              status: 'Disabled',
+              lastLogin: '2026-05-25 15:12:00',
+            },
+            {
+              id: 'U-2004',
+              fullName: 'David Lee',
+              role: 'Compliance Officer',
+              email: 'david.lee@operator.com',
+              status: 'Active',
+              lastLogin: '2026-06-02 17:40:00',
+            },
+          ],
+          settings: {
+            suspiciousAmount: 10000,
+            riskThreshold: 70,
+            notificationMethod: 'email',
+            defaultRole: 'Compliance Officer',
+          },
+        };
+
+        const charts = { kyc: null, risk: null, transactions: null };
+        let currentRoute = 'dashboard';
+
+        function formatCurrency(value) {
+          return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+        }
+
+        function routeFromLocation() {
+          const hash = window.location.hash.replace(/^#\/?/, '');
+          if (hash && routeMap[hash]) return hash;
+          const pathPart = window.location.pathname.split('/').pop().replace('.html', '');
+          if (pathPart && routeMap[pathPart]) return pathPart;
+          return 'dashboard';
+        }
+
+        function updateSidebarActive(route) {
+          document.querySelectorAll('aside.app-sidebar .nav-link').forEach((link) => {
+            const href = link.getAttribute('href');
+            const isActive = route === 'dashboard' ? href === '#' : href === `/${route}`;
+            link.classList.toggle('active', isActive);
+          });
+        }
+
+        function hideAllPages() {
+          Object.keys(routeMap).forEach((route) => {
+            const page = document.getElementById(`${route}-page`);
+            if (page) page.classList.add('d-none');
+          });
+        }
+
+        function renderDashboard() {
+          document.getElementById('dashboard-active-clients').textContent = appState.clients.length;
+          document.getElementById('dashboard-pending-kyc').textContent = appState.kycRecords.filter((item) => item.status === 'Pending').length;
+          document.getElementById('dashboard-suspicious-transactions').textContent = appState.transactions.filter((item) => item.flagged).length;
+          document.getElementById('dashboard-sar-reports').textContent = appState.sarReports.length;
+
+          const kycSeries = [
+            appState.kycRecords.filter((item) => item.status === 'Approved').length,
+            appState.kycRecords.filter((item) => item.status === 'Pending').length,
+            appState.kycRecords.filter((item) => item.status === 'Rejected').length,
+          ];
+
+          const riskSeries = [
+            appState.clients.filter((item) => item.risk === 'Low').length,
+            appState.clients.filter((item) => item.risk === 'Medium').length,
+            appState.clients.filter((item) => item.risk === 'High').length,
+          ];
+
+          const transactionSeries = appState.transactions.map((item) => item.amount);
+          const transactionCategories = appState.transactions.map((item) => item.date);
+
+          if (!charts.kyc) {
+            charts.kyc = new ApexCharts(document.querySelector('#kyc-chart'), {
+              series: kycSeries,
+              chart: { type: 'donut', height: 320 },
+              labels: ['Approved', 'Pending', 'Rejected'],
+              colors: ['#198754', '#ffc107', '#dc3545'],
+              legend: { position: 'bottom' },
+            });
+            charts.kyc.render();
+          } else {
+            charts.kyc.updateSeries(kycSeries);
+          }
+
+          if (!charts.risk) {
+            charts.risk = new ApexCharts(document.querySelector('#risk-chart'), {
+              series: riskSeries,
+              chart: { type: 'radialBar', height: 320 },
+              labels: ['Low', 'Medium', 'High'],
+              colors: ['#0d6efd', '#ffc107', '#dc3545'],
+            });
+            charts.risk.render();
+          } else {
+            charts.risk.updateSeries(riskSeries);
+          }
+
+          if (!charts.transactions) {
+            charts.transactions = new ApexCharts(document.querySelector('#transactions-chart'), {
+              series: [{ name: 'Transaction Volume', data: transactionSeries }],
+              chart: { type: 'area', height: 280, toolbar: { show: false } },
+              stroke: { curve: 'smooth' },
+              xaxis: { categories: transactionCategories },
+              colors: ['#0d6efd'],
+              dataLabels: { enabled: false },
+            });
+            charts.transactions.render();
+          } else {
+            charts.transactions.updateOptions({ series: [{ data: transactionSeries }], xaxis: { categories: transactionCategories } });
+          }
+        }
+
+        function renderClients(filter = {}) {
+          const tbody = document.querySelector('#clients-table tbody');
+          if (!tbody) return;
+
+          let rows = [...appState.clients];
+          if (filter.search) {
+            const term = filter.search.toLowerCase();
+            rows = rows.filter((client) =>
+              [client.fullName, client.username, client.id, client.country, client.nationality, client.idNumber, client.occupation, client.sourceOfFunds]
+                .filter(Boolean)
+                .some((value) => value.toLowerCase().includes(term))
+            );
+          }
+          if (filter.status) {
+            rows = rows.filter((client) => client.accountStatus === filter.status);
+          }
+          if (filter.risk) {
+            rows = rows.filter((client) => client.riskLevel === filter.risk);
+          }
+          if (filter.country) {
+            rows = rows.filter((client) => client.country === filter.country);
+          }
+          if (filter.accountStatus) {
+            rows = rows.filter((client) => client.accountStatus === filter.accountStatus);
+          }
+
+          tbody.innerHTML = rows
+            .map((client) => {
+              const riskClass = client.riskLevel === 'High' || client.riskLevel === 'Critical' ? 'risk-high' : client.riskLevel === 'Medium' ? 'risk-medium' : 'risk-low';
+              const kycClass = client.kycStatus === 'Verified' ? 'kyc-approved' : client.kycStatus === 'Pending' ? 'kyc-pending' : 'kyc-rejected';
+              const statusBadge = client.accountStatus === 'Active' ? 'badge bg-success' : client.accountStatus === 'Suspended' ? 'badge bg-warning' : 'badge bg-secondary';
+              const ipFlagBadge = client.ipHistoryFlag === 'Yes' ? 'badge bg-danger' : 'badge bg-success';
+              return `
+                <tr>
+                  <td><strong>${client.id}</strong></td>
+                  <td>${client.username}</td>
+                  <td>${client.fullName}</td>
+                  <td>${client.accountType}</td>
+                  <td><span class="${statusBadge}">${client.accountStatus}</span></td>
+                  <td><span class="${kycClass}">${client.kycStatus}</span></td>
+                  <td><span class="${riskClass}">${client.riskScore}</span></td>
+                  <td><span class="${riskClass}">${client.riskLevel}</span></td>
+                  <td>${client.country} / ${client.jurisdiction}</td>
+                  <td>${client.nationality}</td>
+                  <td>${client.idType}</td>
+                  <td>${client.idNumber}</td>
+                  <td>${client.dob}</td>
+                  <td>${client.addressVerification}</td>
+                  <td>${client.sourceOfFunds}</td>
+                  <td>${client.occupation}</td>
+                  <td>${client.registrationDate}</td>
+                  <td>${client.lastLogin}</td>
+                  <td>${client.deviceFingerprint}</td>
+                  <td><span class="${ipFlagBadge}">${client.ipHistoryFlag}</span></td>
+                  <td>${client.complianceOfficer}</td>
+                  <td>${client.investigationStatus}</td>
+                  <td><small class="compliance-note">${client.notes}</small></td>
+                  <td>
+                    <button type="button" class="btn btn-xs btn-outline-secondary me-1" data-action="view-client" data-id="${client.id}"><i class="bi bi-eye"></i></button>
+                    <button type="button" class="btn btn-xs btn-outline-success me-1" data-action="verify-client" data-id="${client.id}"><i class="bi bi-check-circle"></i></button>
+                    <button type="button" class="btn btn-xs btn-outline-danger" data-action="reject-client" data-id="${client.id}"><i class="bi bi-x-circle"></i></button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          fillClientSelectors();
+          initDataTables('clients-table');
+        }
+
+        function renderKyc(filter = {}) {
+          const tbody = document.querySelector('#kyc-table tbody');
+          if (!tbody) return;
+
+          let rows = [...appState.kycRecords];
+          if (filter.search) {
+            const term = filter.search.toLowerCase();
+            rows = rows.filter((record) =>
+              [record.fullName, record.clientId, record.documentType, record.documentId, record.uploadedBy, record.complianceOfficerAssigned, record.reviewerNotes]
+                .filter(Boolean)
+                .some((value) => value.toLowerCase().includes(term))
+            );
+          }
+          if (filter.status) {
+            rows = rows.filter((record) => record.status === filter.status);
+          }
+
+          tbody.innerHTML = rows
+            .map((record) => {
+              const statusClass = record.status === 'Approved' ? 'kyc-approved' : record.status === 'Pending' ? 'kyc-pending' : 'kyc-rejected';
+              return `
+                <tr>
+                  <td><strong>${record.clientId}</strong></td>
+                  <td>${record.fullName}</td>
+                  <td>${record.idType}</td>
+                  <td>${record.idNumber}</td>
+                  <td>${record.documentUploadStatus}</td>
+                  <td>${record.facialVerificationStatus}</td>
+                  <td>${record.addressVerification}</td>
+                  <td>${record.nationality}</td>
+                  <td>${record.dob}</td>
+                  <td>${record.riskLevel}</td>
+                  <td>${record.sourceOfFundsDeclaration}</td>
+                  <td>${record.sanctionsScreeningResult}</td>
+                  <td>${record.pepStatus}</td>
+                  <td>${record.verificationDate || '<em>Pending</em>'}</td>
+                  <td>${record.expiryDate}</td>
+                  <td><small class="compliance-note">${record.reviewerNotes}</small></td>
+                  <td>${record.complianceOfficerAssigned}</td>
+                  <td>
+                    <button type="button" class="btn btn-xs btn-outline-primary me-1" data-action="view-kyc" data-id="${record.documentId}"><i class="bi bi-eye"></i></button>
+                    <button type="button" class="btn btn-xs btn-outline-success" disabled><i class="bi bi-check-lg"></i></button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          document.getElementById('kyc-approved-count').textContent = appState.kycRecords.filter((item) => item.status === 'Approved').length;
+          document.getElementById('kyc-pending-count').textContent = appState.kycRecords.filter((item) => item.status === 'Pending').length;
+          document.getElementById('kyc-rejected-count').textContent = appState.kycRecords.filter((item) => item.status === 'Rejected').length;
+          initDataTables('kyc-table');
+        }
+
+        function renderTransactions(filter = {}) {
+          const tbody = document.querySelector('#transactions-table tbody');
+          if (!tbody) return;
+
+          let rows = [...appState.transactions];
+          if (filter.search) {
+            const term = filter.search.toLowerCase();
+            rows = rows.filter((item) =>
+              [item.id, item.playerId, item.username, item.transactionType, item.locationIp, item.amlFlags, item.complianceReviewStatus]
+                .filter(Boolean)
+                .some((value) => value.toLowerCase().includes(term))
+            );
+          }
+          if (filter.client) rows = rows.filter((item) => item.playerId === filter.client || item.username === filter.client);
+          if (filter.type) rows = rows.filter((item) => item.transactionType === filter.type);
+          if (filter.sarStatus) rows = rows.filter((item) => item.sarTriggered === filter.sarStatus);
+          if (filter.risk) rows = rows.filter((item) => item.risk === filter.risk);
+          if (filter.country) rows = rows.filter((item) => item.country === filter.country);
+          if (filter.minAmount) rows = rows.filter((item) => item.amount >= Number(filter.minAmount));
+
+          tbody.innerHTML = rows
+            .map((item) => {
+              const riskClass = item.risk === 'High' ? 'risk-high' : item.risk === 'Medium' ? 'risk-medium' : 'risk-low';
+              const sarBadge = item.sarTriggered === 'Yes' ? 'badge bg-danger' : item.sarTriggered === 'Pending' ? 'badge bg-warning text-dark' : 'badge bg-secondary';
+              const vpnBadge = item.vpnProxy === 'Yes' ? 'badge bg-danger' : 'badge bg-success';
+              return `
+                <tr>
+                  <td><strong>${item.id}</strong></td>
+                  <td>${item.playerId}</td>
+                  <td>${item.username}</td>
+                  <td>${item.transactionType}</td>
+                  <td>${formatCurrency(item.amount)}</td>
+                  <td>${item.currency}</td>
+                  <td>${item.paymentMethod}</td>
+                  <td>${item.cryptoWalletAddress || '-'}</td>
+                  <td>${item.depositFrequency24h}</td>
+                  <td>${item.withdrawalFrequency7d}</td>
+                  <td>${formatCurrency(item.totalDeposits30d)}</td>
+                  <td>${formatCurrency(item.totalWithdrawals30d)}</td>
+                  <td>${formatCurrency(item.netPosition)}</td>
+                  <td>${formatCurrency(item.bettingVolume)}</td>
+                  <td>${item.gameCategory}</td>
+                  <td>${item.winLossRatio}</td>
+                  <td>${item.bonusUsage}</td>
+                  <td>${item.timestamp}</td>
+                  <td>${item.locationIp}</td>
+                  <td>${item.deviceUsed}</td>
+                  <td><span class="${vpnBadge}">${item.vpnProxy}</span></td>
+                  <td>${item.amlFlags}</td>
+                  <td><span class="${sarBadge}">${item.sarTriggered}</span></td>
+                  <td><span class="${riskClass}">${item.riskScoreAtTxnTime}</span></td>
+                  <td>${item.complianceReviewStatus}</td>
+                  <td>${item.complianceOfficer}</td>
+                  <td><button type="button" class="btn btn-xs btn-outline-primary" data-action="toggle-flag" data-id="${item.id}">Toggle Flag</button></td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          fillClientSelectors();
+          initDataTables('transactions-table');
+        }
+
+        function renderSar(filter = {}) {
+          const tbody = document.querySelector('#sar-table tbody');
+          if (!tbody) return;
+
+          let rows = [...appState.sarReports];
+          if (filter.search) {
+            const term = filter.search.toLowerCase();
+            rows = rows.filter((report) =>
+              [report.id, report.playerId, report.username, report.fullName, report.triggerType, report.description, report.linkedTxnIds.join(', ')]
+                .filter(Boolean)
+                .some((value) => value.toLowerCase().includes(term))
+            );
+          }
+          if (filter.status) {
+            rows = rows.filter((report) => report.status === filter.status);
+          }
+
+          tbody.innerHTML = rows
+            .map((report) => {
+              const statusClass = report.status === 'Closed' ? 'kyc-approved' : report.status === 'Submitted' ? 'kyc-pending' : report.status === 'kyc-rejected';
+              const evidenceBadge = report.evidenceAttached === 'Yes' ? 'badge bg-success' : 'badge bg-secondary';
+              const regulatoryBadge = report.regulatoryReportFiled === 'Yes' ? 'badge bg-success' : 'badge bg-secondary';
+              return `
+                <tr>
+                  <td><strong>${report.id}</strong></td>
+                  <td>${report.playerId}</td>
+                  <td>${report.username}</td>
+                  <td>${report.fullName}</td>
+                  <td>${report.dateFlagged}</td>
+                  <td>${report.triggerType}</td>
+                  <td><small class="compliance-note">${report.description}</small></td>
+                  <td>${report.linkedTxnIds.join(', ')}</td>
+                  <td>${formatCurrency(report.amount)}</td>
+                  <td>${report.riskScoreAtFlagging}</td>
+                  <td>${report.sourceOfAlert}</td>
+                  <td><span class="${statusClass}">${report.status}</span></td>
+                  <td>${report.assignedInvestigator}</td>
+                  <td><span class="${evidenceBadge}">${report.evidenceAttached}</span></td>
+                  <td><span class="${regulatoryBadge}">${report.regulatoryReportFiled}</span></td>
+                  <td>${report.jurisdictionRiskLevel}</td>
+                  <td>${report.recommendedAction}</td>
+                  <td>${report.dateOpened}</td>
+                  <td>${report.dateClosed || '<em>Open</em>'}</td>
+                  <td>
+                    <button type="button" class="btn btn-xs btn-outline-primary me-1" data-action="review-sar" data-id="${report.id}"><i class="bi bi-search"></i></button>
+                    <button type="button" class="btn btn-xs btn-outline-secondary" disabled><i class="bi bi-file-earmark-text"></i></button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          document.getElementById('sar-draft-count').textContent = appState.sarReports.filter((item) => item.status === 'Open').length;
+          document.getElementById('sar-submitted-count').textContent = appState.sarReports.filter((item) => item.status === 'Submitted').length;
+          document.getElementById('sar-review-count').textContent = appState.sarReports.filter((item) => item.status === 'Under Review').length;
+          document.getElementById('sar-approved-count').textContent = appState.sarReports.filter((item) => item.status === 'Closed').length;
+          initDataTables('sar-table');
+        }
+
+        function renderRecords(filter = {}) {
+          const tbody = document.querySelector('#records-table tbody');
+          if (!tbody) return;
+
+          let rows = [...appState.records];
+          if (filter.search) {
+            const term = filter.search.toLowerCase();
+            rows = rows.filter((record) =>
+              [record.id, record.documentName, record.documentType, record.clientName, record.uploadedBy]
+                .some((value) => value.toLowerCase().includes(term))
+            );
+          }
+          if (filter.status) {
+            rows = rows.filter((record) => record.verificationStatus === filter.status);
+          }
+
+          tbody.innerHTML = rows
+            .map((record) => {
+              const verificationClass = record.verificationStatus === 'Verified' ? 'kyc-approved' : record.verificationStatus === 'Pending' ? 'kyc-pending' : 'kyc-rejected';
+              const accessBadge = record.accessLevel === 'Restricted' ? 'badge bg-danger' : 'badge bg-warning';
+              return `
+                <tr>
+                  <td><strong>${record.id}</strong></td>
+                  <td>${record.documentName}</td>
+                  <td>${record.documentType}</td>
+                  <td>${record.clientName}</td>
+                  <td>${record.uploadedBy}</td>
+                  <td>${record.dateUploaded}</td>
+                  <td>${record.retentionExpiry}</td>
+                  <td><span class="${accessBadge}">${record.accessLevel}</span></td>
+                  <td><span class="${verificationClass}">${record.verificationStatus}</span></td>
+                  <td>${record.storageLocation}</td>
+                  <td><small>${record.fileSize}</small></td>
+                  <td><small class="compliance-note">${record.notes}</small></td>
+                  <td>
+                    <button type="button" class="btn btn-xs btn-outline-primary me-1" data-action="view-record" data-id="${record.id}"><i class="bi bi-eye"></i></button>
+                    <button type="button" class="btn btn-xs btn-outline-danger" data-action="delete-record" data-id="${record.id}"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          initDataTables('records-table');
+        }
+
+        function renderAudit(filter = {}) {
+          const tbody = document.querySelector('#audit-table tbody');
+          if (!tbody) return;
+
+          let rows = [...appState.auditLogs];
+          if (filter.search) {
+            const term = filter.search.toLowerCase();
+            rows = rows.filter((log) =>
+              [log.logId, log.userId, log.fullName, log.role, log.actionType, log.targetModule, log.targetRecordId, log.changeDescription, log.location]
+                .filter(Boolean)
+                .some((value) => value.toLowerCase().includes(term))
+            );
+          }
+          if (filter.category) {
+            rows = rows.filter((log) => log.targetModule === filter.category || log.category === filter.category);
+          }
+
+          tbody.innerHTML = rows
+            .map((log) => {
+              const statusClass = log.status === 'Success' ? 'kyc-approved' : log.status === 'Failed' ? 'kyc-rejected' : 'kyc-pending';
+              const riskClass = log.riskEventFlag === 'Yes' ? 'badge bg-danger' : 'badge bg-success';
+              return `
+                <tr>
+                  <td><strong>${log.logId}</strong></td>
+                  <td>${log.timestamp}</td>
+                  <td>${log.userId}</td>
+                  <td>${log.fullName}</td>
+                  <td>${log.role}</td>
+                  <td>${log.actionType}</td>
+                  <td>${log.targetModule}</td>
+                  <td>${log.targetRecordId}</td>
+                  <td>${log.ipAddress}</td>
+                  <td>${log.deviceInfo}</td>
+                  <td>${log.location}</td>
+                  <td><small class="compliance-note">${log.changeDescription}</small></td>
+                  <td><span class="${riskClass}">${log.riskEventFlag}</span></td>
+                  <td><span class="${statusClass}">${log.status}</span></td>
+                  <td><small class="compliance-note">${log.notes || '-'}</small></td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          document.getElementById('audit-success-count').textContent = appState.auditLogs.filter((item) => item.status === 'Success').length;
+          document.getElementById('audit-failed-count').textContent = appState.auditLogs.filter((item) => item.status === 'Failed').length;
+          initDataTables('audit-table');
+        }
+
+        function renderUsers(filter = {}) {
+          const tbody = document.querySelector('#users-table tbody');
+          if (!tbody) return;
+
+          let rows = [...appState.users];
+          if (filter.search) {
+            const term = filter.search.toLowerCase();
+            rows = rows.filter((user) =>
+              [user.id, user.fullName, user.email, user.role].some((value) => value.toLowerCase().includes(term))
+            );
+          }
+          if (filter.role) {
+            rows = rows.filter((user) => user.role === filter.role);
+          }
+          if (filter.status) {
+            rows = rows.filter((user) => user.status === filter.status);
+          }
+
+          tbody.innerHTML = rows
+            .map((user) => `
+              <tr>
+                <td><strong>${user.id}</strong></td>
+                <td>${user.fullName}</td>
+                <td>${user.role}</td>
+                <td>${user.email}</td>
+                <td><span class="badge ${user.status === 'Active' ? 'bg-success' : 'bg-secondary'}">${user.status}</span></td>
+                <td>${user.lastLogin}</td>
+                <td>
+                  <button type="button" class="btn btn-xs btn-outline-primary me-1" data-action="edit-user" data-id="${user.id}"><i class="bi bi-pencil-square"></i></button>
+                  <button type="button" class="btn btn-xs btn-outline-danger" data-action="toggle-user" data-id="${user.id}">${user.status === 'Active' ? 'Disable' : 'Enable'}</button>
+                </td>
+              </tr>
+            `)
+            .join('');
+
+          initDataTables('users-table');
+        }
+
+        function renderSettings() {
+          document.getElementById('threshold-amount').value = appState.settings.suspiciousAmount;
+          document.getElementById('threshold-score').value = appState.settings.riskThreshold;
+          document.getElementById('notification-method').value = appState.settings.notificationMethod;
+          document.getElementById('default-role').value = appState.settings.defaultRole;
+        }
+
+        function initDataTables(tableId) {
+          const table = document.getElementById(tableId);
+          if (!table || typeof jQuery === 'undefined') return;
+
+          const $table = jQuery('#' + tableId);
+          
+          // Destroy existing instance if present
+          if (jQuery.fn.dataTable.isDataTable(table)) {
+            $table.DataTable().destroy();
+          }
+
+          // Initialize new DataTable instance
+          $table.DataTable({
+            responsive: true,
+            scrollX: true,
+            autoWidth: false,
+            pageLength: 10,
+            lengthMenu: [10, 25, 50, 100],
+            searching: true,
+            ordering: true,
+            info: true,
+            dom: 'lBfrtip',
+            buttons: [],
+            columnDefs: [
+              { orderable: false, targets: -1 } // Disable sorting for last column (actions)
+            ]
+          });
+        }
+
+        function fillClientSelectors() {
+          const options = appState.clients
+            .map((client) => `<option value="${client.id}">${client.fullName}</option>`)
+            .join('');
+          const clientSelects = ['kyc-client-select', 'sar-client-select', 'record-client-select', 'filter-client'];
+          clientSelects.forEach((id) => {
+            const select = document.getElementById(id);
+            if (select) {
+              if (id === 'filter-client') {
+                select.innerHTML = `<option value="">All clients</option>${options}`;
+              } else {
+                select.innerHTML = options;
+              }
+            }
+          });
+        }
+
+        function openClientModal(clientId) {
+          const modalElement = document.getElementById('clientModal');
+          const modal = new bootstrap.Modal(modalElement);
+          const client = appState.clients.find((item) => item.id === clientId) || null;
+          document.getElementById('client-id').value = client ? client.id : '';
+          document.getElementById('client-name').value = client ? client.name : '';
+          document.getElementById('client-company').value = client ? client.company : '';
+          document.getElementById('client-email').value = client ? client.email : '';
+          document.getElementById('client-risk').value = client ? client.risk : 'Low';
+          document.getElementById('client-kyc').value = client ? client.kyc : 'Complete';
+          document.getElementById('client-score').value = client ? client.riskScore : 50;
+          document.getElementById('clientModalLabel').textContent = client ? 'Edit Client Profile' : 'Add New Client';
+          modal.show();
+        }
+
+        function saveClient(event) {
+          event.preventDefault();
+          const id = document.getElementById('client-id').value;
+          const name = document.getElementById('client-name').value.trim();
+          const company = document.getElementById('client-company').value.trim();
+          const email = document.getElementById('client-email').value.trim();
+          const risk = document.getElementById('client-risk').value;
+          const kyc = document.getElementById('client-kyc').value;
+          const score = Number(document.getElementById('client-score').value) || 0;
+          if (!name || !company || !email) return;
+
+          if (id) {
+            const client = appState.clients.find((item) => item.id === id);
+            if (client) {
+              client.name = name;
+              client.company = company;
+              client.email = email;
+              client.risk = risk;
+              client.kyc = kyc;
+              client.riskScore = score;
+            }
+          } else {
+            const nextId = `C-${1000 + appState.clients.length + 1}`;
+            appState.clients.push({ id: nextId, name, company, risk, kyc, riskScore: score, email, idType: 'Passport', idNumber: 'TBD', nationality: 'Unknown', dob: '', occupation: '', sourceOfFunds: 'Unknown', lastTxnDate: '', volume30days: 0, sarFlagged: 'No', sarReason: '', complianceOfficer: 'TBD', lastUpdated: new Date().toISOString().split('T')[0] });
+          }
+
+          renderClients(getClientFilter());
+          renderDashboard();
+          const modalEl = document.getElementById('clientModal');
+          bootstrap.Modal.getInstance(modalEl).hide();
+        }
+
+        function openUserModal(userId) {
+          const modalElement = document.getElementById('userModal');
+          const modal = new bootstrap.Modal(modalElement);
+          const user = appState.users.find((item) => item.id === userId) || null;
+          document.getElementById('user-id').value = user ? user.id : '';
+          document.getElementById('user-fullname').value = user ? user.fullName : '';
+          document.getElementById('user-email').value = user ? user.email : '';
+          document.getElementById('user-role').value = user ? user.role : 'Compliance Officer';
+          document.getElementById('user-status').value = user ? user.status : 'Active';
+          document.getElementById('userModalLabel').textContent = user ? 'Edit User Profile' : 'Add New User';
+          modal.show();
+        }
+
+        function saveUser(event) {
+          event.preventDefault();
+          const id = document.getElementById('user-id').value;
+          const fullName = document.getElementById('user-fullname').value.trim();
+          const email = document.getElementById('user-email').value.trim();
+          const role = document.getElementById('user-role').value;
+          const status = document.getElementById('user-status').value;
+          if (!fullName || !email) return;
+
+          if (id) {
+            const user = appState.users.find((item) => item.id === id);
+            if (user) {
+              user.fullName = fullName;
+              user.email = email;
+              user.role = role;
+              user.status = status;
+            }
+          } else {
+            const nextId = `U-${100 + appState.users.length + 1}`;
+            appState.users.push({
+              id: nextId,
+              fullName,
+              email,
+              role,
+              status,
+              lastLogin: new Date().toISOString().split('T')[0],
+              department: 'AML Compliance',
+              accessLevel: role === 'Admin' ? 'Full' : 'Restricted',
+              createdAt: new Date().toISOString().split('T')[0],
+            });
+          }
+
+          renderUsers(getUserFilter());
+          const modalEl = document.getElementById('userModal');
+          bootstrap.Modal.getInstance(modalEl).hide();
+        }
+
+        function handleTransactionActions(event) {
+          const button = event.target.closest('button[data-action="toggle-flag"]');
+          if (!button) return;
+          const id = button.dataset.id;
+          const item = appState.transactions.find((tx) => tx.id === id);
+          if (!item) return;
+          item.flagged = !item.flagged;
+          item.status = item.flagged ? 'Flagged' : 'Completed';
+          renderTransactions(getTransactionFilter());
+          renderDashboard();
+        }
+
+        function handleClientActions(event) {
+          const button = event.target.closest('button[data-action]');
+          if (!button) return;
+          const action = button.dataset.action;
+          const id = button.dataset.id;
+          const client = appState.clients.find((item) => item.id === id);
+          if (!client) return;
+          if (action === 'view-client') {
+            openClientModal(id);
+          }
+          if (action === 'verify-client') {
+            client.kyc = 'Complete';
+            client.lastUpdated = new Date().toISOString().split('T')[0];
+            renderClients(getClientFilter());
+          }
+          if (action === 'reject-client') {
+            client.kyc = 'Expired';
+            client.lastUpdated = new Date().toISOString().split('T')[0];
+            renderClients(getClientFilter());
+          }
+        }
+
+        function handleUsersActions(event) {
+          const button = event.target.closest('button[data-action]');
+          if (!button) return;
+          const action = button.dataset.action;
+          const id = button.dataset.id;
+          const user = appState.users.find((item) => item.id === id);
+          if (!user) return;
+
+          if (action === 'edit-user') {
+            openUserModal(id);
+          }
+          if (action === 'toggle-user') {
+            user.status = user.status === 'Active' ? 'Disabled' : 'Active';
+            renderUsers(getUserFilter());
+          }
+        }
+
+        function handleRecordActions(event) {
+          const viewButton = event.target.closest('button[data-action="view-record"]');
+          const deleteButton = event.target.closest('button[data-action="delete-record"]');
+          if (deleteButton) {
+            const id = deleteButton.dataset.id;
+            appState.records = appState.records.filter((record) => record.id !== id);
+            renderRecords(getRecordFilter());
+            return;
+          }
+          if (viewButton) {
+            const id = viewButton.dataset.id;
+            alert(`Record details for ${id}`);
+          }
+        }
+
+        function handleSarActions(event) {
+          const button = event.target.closest('button[data-action="review-sar"]');
+          if (!button) return;
+          const id = button.dataset.id;
+          const report = appState.sarReports.find((item) => item.id === id);
+          if (!report) return;
+          alert(`SAR review workflow for ${id} (${report.status})`);
+        }
+
+        function handleKycActions(event) {
+          const button = event.target.closest('button[data-action="view-kyc"]');
+          if (!button) return;
+          const id = button.dataset.id;
+          alert(`KYC document review for ${id}`);
+        }
+
+        function getClientFilter() {
+          return {
+            search: document.getElementById('client-search')?.value.trim() || '',
+            status: document.getElementById('client-status-filter')?.value || '',
+            risk: document.getElementById('client-risk-filter')?.value || '',
+            country: document.getElementById('client-country-filter')?.value || '',
+            accountStatus: document.getElementById('client-account-filter')?.value || '',
+          };
+        }
+
+        function getTransactionFilter() {
+          return {
+            search: document.getElementById('transaction-search')?.value.trim() || '',
+            client: document.getElementById('filter-client')?.value || '',
+            type: document.getElementById('filter-transaction-type')?.value || '',
+            sarStatus: document.getElementById('filter-sar-status')?.value || '',
+            risk: document.getElementById('filter-risk')?.value || '',
+            country: document.getElementById('filter-transaction-country')?.value || '',
+            minAmount: document.getElementById('filter-min-amount')?.value || '',
+          };
+        }
+
+        function getKycFilter() {
+          return {
+            search: document.getElementById('kyc-search')?.value.trim() || '',
+            status: document.getElementById('kyc-status-filter')?.value || '',
+          };
+        }
+
+        function getSarFilter() {
+          return {
+            search: document.getElementById('sar-search')?.value.trim() || '',
+            status: document.getElementById('sar-status-filter')?.value || '',
+          };
+        }
+
+        function getRecordFilter() {
+          return {
+            search: document.getElementById('record-search')?.value.trim() || '',
+            status: document.getElementById('record-status-filter')?.value || '',
+          };
+        }
+
+        function getAuditFilter() {
+          return {
+            search: document.getElementById('audit-search')?.value.trim() || '',
+            category: document.getElementById('audit-category-filter')?.value || '',
+          };
+        }
+
+        function getUserFilter() {
+          return {
+            search: document.getElementById('user-search')?.value.trim() || '',
+            role: document.getElementById('user-role-filter')?.value || '',
+            status: document.getElementById('user-status-filter')?.value || '',
+          };
+        }
+
+        function activateRoute(route) {
+          const title = routeMap[route].title;
+          document.getElementById('page-title').textContent = title;
+          document.getElementById('page-breadcrumb').textContent = title;
+          hideAllPages();
+          const page = document.getElementById(`${route}-page`);
+          if (page) page.classList.remove('d-none');
+          updateSidebarActive(route);
+          currentRoute = route;
+          switch (route) {
+            case 'clients':
+              renderClients(getClientFilter());
+              break;
+            case 'kyc':
+              renderKyc(getKycFilter());
+              break;
+            case 'transactions':
+              renderTransactions(getTransactionFilter());
+              break;
+            case 'sar-reports':
+              renderSar(getSarFilter());
+              break;
+            case 'records':
+              renderRecords(getRecordFilter());
+              break;
+            case 'users':
+              renderUsers(getUserFilter());
+              break;
+            case 'audit-logs':
+              renderAudit(getAuditFilter());
+              break;
+            case 'settings':
+              renderSettings();
+              break;
+            default:
+              renderDashboard();
+              break;
+          }
+        }
+
+        function handleNavigation(event) {
+          const link = event.currentTarget;
+          const href = link.getAttribute('href');
+          let route = 'dashboard';
+          if (href.startsWith('/')) {
+            route = href.slice(1);
+          } else if (href === '#') {
+            route = 'dashboard';
+          }
+          if (!routeMap[route]) return;
+          event.preventDefault();
+          if (route === currentRoute) {
+            activateRoute(route);
+            return;
+          }
+          window.history.pushState({ route }, '', `#${route}`);
+          activateRoute(route);
+        }
+
+        function setupNavigation() {
+          document.querySelectorAll('aside.app-sidebar .nav-link').forEach((link) => {
+            link.addEventListener('click', handleNavigation);
+          });
+        }
+
+        function initializeForms() {
+          const clientForm = document.getElementById('client-form');
+          if (clientForm) clientForm.addEventListener('submit', saveClient);
+
+          const clientSearch = document.getElementById('client-search');
+          const clientStatusFilter = document.getElementById('client-status-filter');
+          const clientRiskFilter = document.getElementById('client-risk-filter');
+          const clientCountryFilter = document.getElementById('client-country-filter');
+          const clientAccountFilter = document.getElementById('client-account-filter');
+          if (clientSearch) clientSearch.addEventListener('input', () => renderClients(getClientFilter()));
+          if (clientStatusFilter) clientStatusFilter.addEventListener('change', () => renderClients(getClientFilter()));
+          if (clientRiskFilter) clientRiskFilter.addEventListener('change', () => renderClients(getClientFilter()));
+          if (clientCountryFilter) clientCountryFilter.addEventListener('change', () => renderClients(getClientFilter()));
+          if (clientAccountFilter) clientAccountFilter.addEventListener('change', () => renderClients(getClientFilter()));
+          const clientRefresh = document.getElementById('client-refresh-btn');
+          if (clientRefresh) clientRefresh.addEventListener('click', () => renderClients(getClientFilter()));
+
+          const transactionFilter = document.getElementById('transaction-filter-form');
+          if (transactionFilter) {
+            transactionFilter.addEventListener('submit', (event) => {
+              event.preventDefault();
+              renderTransactions(getTransactionFilter());
+            });
+          }
+
+          const transactionRefresh = document.getElementById('transaction-refresh-btn');
+          if (transactionRefresh) {
+            transactionRefresh.addEventListener('click', () => renderTransactions(getTransactionFilter()));
+          }
+
+          const sarSearch = document.getElementById('sar-search');
+          const sarStatusFilter = document.getElementById('sar-status-filter');
+          if (sarSearch) sarSearch.addEventListener('input', () => renderSar(getSarFilter()));
+          if (sarStatusFilter) sarStatusFilter.addEventListener('change', () => renderSar(getSarFilter()));
+          const sarRefresh = document.getElementById('sar-refresh-btn');
+          if (sarRefresh) sarRefresh.addEventListener('click', () => renderSar(getSarFilter()));
+
+          const sarForm = document.getElementById('sar-form');
+          if (sarForm) {
+            sarForm.addEventListener('submit', (event) => {
+              event.preventDefault();
+              const client = document.getElementById('sar-client-select').value;
+              const amount = Number(document.getElementById('sar-amount').value) || 0;
+              const status = document.getElementById('sar-status-select').value;
+              const description = document.getElementById('sar-description').value.trim();
+              if (!client || !amount || !description) return;
+              appState.sarReports.unshift({
+                id: `SAR-${100 + appState.sarReports.length + 1}`,
+                clientName: client,
+                transactionId: `T-${Math.floor(Math.random() * 900000) + 100000}`,
+                amount,
+                currency: 'USD',
+                type: 'Online Transfer',
+                date: new Date().toISOString().split('T')[0],
+                time: new Date().toTimeString().split(' ')[0],
+                risk: 'High',
+                reason: description,
+                status,
+                reviewedBy: 'Pending',
+                reviewDate: '',
+                sarSubmitted: 'Yes',
+                createdBy: 'Compliance Team',
+                createdDate: new Date().toISOString().split('T')[0],
+                lastUpdated: new Date().toISOString().split('T')[0],
+                submittedToFincen: status !== 'Draft' ? 'Yes' : 'No',
+                fincenRef: status === 'Approved' ? `FINCEN-${Math.floor(Math.random() * 9000) + 1000}` : '',
+                reviewer: status === 'Approved' ? 'Maria Garcia' : 'Pending',
+                reviewDate: status === 'Approved' ? new Date().toISOString().split('T')[0] : '',
+                approvalDate: status === 'Approved' ? new Date().toISOString().split('T')[0] : '',
+                description,
+                violationType: 'Suspicious Transaction',
+              });
+              renderSar(getSarFilter());
+              sarForm.reset();
+            });
+          }
+
+          const kycSearch = document.getElementById('kyc-search');
+          const kycStatusFilter = document.getElementById('kyc-status-filter');
+          if (kycSearch) kycSearch.addEventListener('input', () => renderKyc(getKycFilter()));
+          if (kycStatusFilter) kycStatusFilter.addEventListener('change', () => renderKyc(getKycFilter()));
+          const kycRefresh = document.getElementById('kyc-refresh-btn');
+          if (kycRefresh) kycRefresh.addEventListener('click', () => renderKyc(getKycFilter()));
+
+          const kycForm = document.getElementById('kyc-upload-form');
+          if (kycForm) {
+            kycForm.addEventListener('submit', (event) => {
+              event.preventDefault();
+              const client = document.getElementById('kyc-client-select').value;
+              const documentType = document.getElementById('kyc-document-select').value;
+              if (!client || !documentType) return;
+              appState.kycRecords.unshift({
+                clientName: client,
+                documentType,
+                documentId: `DOC-${Math.floor(Math.random() * 900000) + 100000}`,
+                issueDate: new Date().toISOString().split('T')[0],
+                expiryDate: new Date(new Date().setFullYear(new Date().getFullYear() + 3)).toISOString().split('T')[0],
+                status: 'Pending',
+                verificationLevel: 'Standard',
+                uploadedBy: client,
+                verificationOfficer: 'Pending',
+                submittedDate: new Date().toISOString().split('T')[0],
+                verifiedDate: null,
+                notes: 'Awaiting review',
+              });
+              renderKyc(getKycFilter());
+              renderDashboard();
+              kycForm.reset();
+            });
+          }
+
+          const recordSearch = document.getElementById('record-search');
+          const recordStatusFilter = document.getElementById('record-status-filter');
+          if (recordSearch) recordSearch.addEventListener('input', () => renderRecords(getRecordFilter()));
+          if (recordStatusFilter) recordStatusFilter.addEventListener('change', () => renderRecords(getRecordFilter()));
+          const recordRefresh = document.getElementById('record-refresh-btn');
+          if (recordRefresh) recordRefresh.addEventListener('click', () => renderRecords(getRecordFilter()));
+
+          const recordForm = document.getElementById('record-upload-form');
+          if (recordForm) {
+            recordForm.addEventListener('submit', (event) => {
+              event.preventDefault();
+              const client = document.getElementById('record-client-select').value;
+              const documentType = document.getElementById('record-type-select').value;
+              if (!client || !documentType) return;
+              appState.records.unshift({
+                id: `R-${Math.floor(Math.random() * 9000) + 2606}`,
+                documentName: `${documentType} Document`,
+                documentType,
+                clientName: client,
+                uploadedBy: 'Compliance Team',
+                dateUploaded: new Date().toISOString().split('T')[0],
+                retentionExpiry: new Date(new Date().setFullYear(new Date().getFullYear() + 5)).toISOString().split('T')[0],
+                accessLevel: 'Confidential',
+                verificationStatus: 'Pending',
+                storageLocation: 'Vault-C',
+                fileSize: '1.2 MB',
+                notes: 'Uploaded via AML portal',
+              });
+              renderRecords(getRecordFilter());
+              recordForm.reset();
+            });
+          }
+
+          const userSearch = document.getElementById('user-search');
+          const userRoleFilter = document.getElementById('user-role-filter');
+          const userStatusFilter = document.getElementById('user-status-filter');
+          if (userSearch) userSearch.addEventListener('input', () => renderUsers(getUserFilter()));
+          if (userRoleFilter) userRoleFilter.addEventListener('change', () => renderUsers(getUserFilter()));
+          if (userStatusFilter) userStatusFilter.addEventListener('change', () => renderUsers(getUserFilter()));
+
+          const settingsForm = document.getElementById('settings-form');
+          if (settingsForm) {
+            settingsForm.addEventListener('submit', (event) => {
+              event.preventDefault();
+              appState.settings.suspiciousAmount = Number(document.getElementById('threshold-amount').value) || appState.settings.suspiciousAmount;
+              appState.settings.riskThreshold = Number(document.getElementById('threshold-score').value) || appState.settings.riskThreshold;
+              appState.settings.notificationMethod = document.getElementById('notification-method').value;
+              appState.settings.defaultRole = document.getElementById('default-role').value;
+              renderSettings();
+              const alert = document.createElement('div');
+              alert.className = 'alert alert-success mt-3';
+              alert.textContent = 'Settings saved successfully.';
+              settingsForm.parentElement.appendChild(alert);
+              setTimeout(() => alert.remove(), 3000);
+            });
+          }
+
+          const clientsTable = document.getElementById('clients-table');
+          if (clientsTable) {
+            clientsTable.addEventListener('click', handleClientActions);
+          }
+
+          const transactionTable = document.getElementById('transactions-table');
+          if (transactionTable) {
+            transactionTable.addEventListener('click', handleTransactionActions);
+          }
+
+          const kycTable = document.getElementById('kyc-table');
+          if (kycTable) {
+            kycTable.addEventListener('click', handleKycActions);
+          }
+
+          const sarTable = document.getElementById('sar-table');
+          if (sarTable) {
+            sarTable.addEventListener('click', handleSarActions);
+          }
+
+          const recordTable = document.getElementById('records-table');
+          if (recordTable) {
+            recordTable.addEventListener('click', handleRecordActions);
+          }
+
+          const usersTable = document.getElementById('users-table');
+          if (usersTable) {
+            usersTable.addEventListener('click', handleUsersActions);
+          }
+
+          const userForm = document.getElementById('user-form');
+          if (userForm) {
+            userForm.addEventListener('submit', saveUser);
+          }
+
+          const addClientButton = document.getElementById('add-client-btn');
+          if (addClientButton) {
+            addClientButton.addEventListener('click', () => openClientModal());
+          }
+
+          const addUserButton = document.getElementById('add-user-btn');
+          if (addUserButton) {
+            addUserButton.addEventListener('click', () => openUserModal());
+          }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+          setupNavigation();
+          initializeForms();
+          fillClientSelectors();
+          renderClients(getClientFilter());
+          renderKyc(getKycFilter());
+          renderTransactions(getTransactionFilter());
+          renderSar(getSarFilter());
+          renderRecords(getRecordFilter());
+          renderUsers(getUserFilter());
+          renderAudit(getAuditFilter());
+          renderSettings();
+          activateRoute(routeFromLocation());
+        });
+
+        window.addEventListener('popstate', () => {
+          activateRoute(routeFromLocation());
+        });
+      })();
+    </script>
+    <!--end::Script-->
+    
+    <!-- jQuery (required for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- DataTables JavaScript Libraries -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.4.1/js/responsive.bootstrap5.min.js"></script>
+  </body>
+  <!--end::Body-->
+</html>
